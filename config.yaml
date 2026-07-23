@@ -1,0 +1,92 @@
+meta:
+  version: 3
+  flow: Chip
+
+DESIGN_NAME: tinygpu_chip_top
+VERILOG_FILES:
+  - dir::rtl/tinygpu_chip_top.v
+  - dir::rtl/project.v
+  - dir::rtl/div.v
+  - dir::rtl/dot4.v
+  - dir::rtl/slowmpy.v
+  - dir::rtl/vga.v
+  - dir::rtl/vsfs.v
+  - dir::rtl/spi_flash_controller.v
+  - dir::rtl/sine_rom.v
+  - dir::rtl/color_palette.v
+  - dir::rtl/gamepad_pmod.v
+  - dir::rtl/shader_core.v
+
+VERILOG_DEFINES: [FUNCTIONAL]
+
+PNR_SDC_FILE: dir::constraints/pnr.sdc
+SIGNOFF_SDC_FILE: dir::constraints/signoff.sdc
+FALLBACK_SDC: dir::constraints/pnr.sdc
+
+CLOCK_PORT: clk_PAD
+CLOCK_NET: clk_pad/p2c
+CLOCK_PERIOD: 39.722
+
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 1600, 1600]
+CORE_AREA: [365, 365, 1235, 1235]
+PL_TARGET_DENSITY_PCT: 30
+GRT_ALLOW_CONGESTION: false
+
+PAD_SOUTH:
+  - clk_pad
+  - rst_n_pad
+  - "cfg_pads\\[0\\].input_pad"
+  - "cfg_pads\\[1\\].input_pad"
+  - "cfg_pads\\[2\\].input_pad"
+  - gamepad_latch_pad
+  - iovdd_pad_0
+  - iovss_pad_0
+PAD_EAST:
+  - gamepad_clk_pad
+  - gamepad_data_pad
+  - "qspi_pads\\[0\\].bidir_pad"
+  - "qspi_pads\\[1\\].bidir_pad"
+  - "qspi_pads\\[2\\].bidir_pad"
+  - "qspi_pads\\[3\\].bidir_pad"
+  - vdd_pad_0
+  - vss_pad_0
+PAD_NORTH:
+  - "vga_pads\\[7\\].output_pad"
+  - "vga_pads\\[6\\].output_pad"
+  - "vga_pads\\[5\\].output_pad"
+  - "vga_pads\\[4\\].output_pad"
+  - "vga_pads\\[3\\].output_pad"
+  - "vga_pads\\[2\\].output_pad"
+  - iovdd_pad_1
+  - iovss_pad_1
+PAD_WEST:
+  - "vga_pads\\[1\\].output_pad"
+  - "vga_pads\\[0\\].output_pad"
+  - "qspi_pads\\[7\\].bidir_pad"
+  - "qspi_pads\\[6\\].bidir_pad"
+  - "qspi_pads\\[5\\].bidir_pad"
+  - "qspi_pads\\[4\\].bidir_pad"
+  - vdd_pad_1
+  - vss_pad_1
+
+VDD_NETS: [VDD]
+GND_NETS: [VSS]
+PDN_CORE_RING: true
+PDN_CORE_RING_CONNECT_TO_PADS: true
+PDN_ENABLE_PINS: false
+PDN_CORE_RING_VWIDTH: 15
+PDN_CORE_RING_HWIDTH: 15
+PDN_CORE_RING_VSPACING: 5
+PDN_CORE_RING_HSPACING: 5
+MAGIC_EXT_UNIQUE: notopports
+
+PAD_BONDPAD_NAME: bondpad_70x70_novias
+EXTRA_GDS:
+  - dir::ip/bondpad_70x70_novias/gds/bondpad_70x70_novias.gds
+EXTRA_LEFS:
+  - dir::ip/bondpad_70x70_novias/lef/bondpad_70x70_novias.lef
+IGNORE_DISCONNECTED_MODULES:
+  - bondpad_70x70_novias
+
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout

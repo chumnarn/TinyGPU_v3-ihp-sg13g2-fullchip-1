@@ -1,0 +1,12 @@
+rtl/tinygpu_chip_top.v
+rtl/project.v
+rtl/div.v
+rtl/dot4.v
+rtl/slowmpy.v
+rtl/vga.v
+rtl/vsfs.v
+rtl/spi_flash_controller.v
+rtl/sine_rom.v
+rtl/color_palette.v
+rtl/gamepad_pmod.v
+rtl/shader_core.v
