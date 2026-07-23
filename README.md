@@ -36,7 +36,7 @@ Use Linux, WSL2, or a LibreLane-supported Nix environment. Install LibreLane 3,
 `ciel`, Icarus Verilog, Verilator, GNU Make, and the normal LibreLane tools.
 
 ```sh
-cd tinygpu_v3_ihp_fullchip
+cd TinyGPU_v3-ihp-sg13g2-fullchip-1
 
 # Install the pinned PDK snapshot into ./IHP-Open-PDK.
 make pdk
