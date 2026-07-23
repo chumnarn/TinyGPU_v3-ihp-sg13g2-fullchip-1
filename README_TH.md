@@ -132,7 +132,7 @@ gamepad_data_PAD     = gamepad serial data
 ## 4. โครงสร้างไฟล์
 
 ```text
-tinygpu_v3_ihp_fullchip/
+TinyGPU_v3-ihp-sg13g2-fullchip-1/
 ├── config.yaml
 ├── Makefile
 ├── README.md
