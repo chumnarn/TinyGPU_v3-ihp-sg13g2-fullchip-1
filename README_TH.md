@@ -199,7 +199,7 @@ make --version
 เข้า directory โครงการ:
 
 ```sh
-cd tinygpu_v3_ihp_fullchip
+cd TinyGPU_v3-ihp-sg13g2-fullchip-1
 ```
 
 ติดตั้ง PDK revision ที่กำหนดไว้ใน Makefile:
